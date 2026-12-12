@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AJ Omar</title>
+<meta name="description" content="AJ Omar: video maker and infrastructure analyst.">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true" hidden></canvas>
+<button class="gear" id="open" aria-label="Open settings" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+</button>
+
+<main class="card">
+  <img class="avatar" src="assets/avatar.png" alt="Portrait of AJ Omar" width="192" height="192">
+  <h1 class="name">AJ Omar</h1>
+  <p class="title">Video Maker · Infrastructure Analyst · @NotMannequiN</p>
+  <nav aria-label="Social links"><ul class="links" id="links"></ul></nav>
+  <nav aria-label="More links" id="extras-nav" hidden><ul class="extras" id="extras"></ul></nav>
+</main>
+
+<dialog id="settings" aria-labelledby="st">
+  <form method="dialog" class="head">
+    <h2 id="st">Settings</h2>
+    <button class="x" aria-label="Close settings">✕</button>
+  </form>
+  <div class="body">
+    <fieldset><legend>Theme</legend>
+      <div class="themes" id="themes"></div>
+    </fieldset>
+
+    <fieldset id="custom" hidden><legend>Custom colours</legend>
+      <label class="row">Background <input type="color" id="bg"></label>
+      <label class="row">Text <input type="color" id="fg"></label>
+    </fieldset>
+
+    <fieldset><legend>Accent</legend>
+      <label class="row">Accent colour <input type="color" id="accent"></label>
+      <button type="button" class="ghost" id="accent-reset">Use theme accent</button>
+      <ul class="checks" id="contrast" aria-live="polite"></ul>
+    </fieldset>
+
+    <fieldset><legend>Profile photo</legend>
+      <div class="row"><label class="ghost filebtn">Upload photo<input type="file" id="photo" accept="image/*"></label>
+      <button type="button" class="ghost" id="photo-reset">Remove photo</button></div>
+      <p class="hint">Cropped to a square and kept on this device only.</p>
+    </fieldset>
+
+    <fieldset><legend>Appearance</legend>
+      <label class="row">Accent glow
+        <select id="glow"><option value="off">Off</option><option value="soft">Soft</option><option value="strong">Strong</option></select></label>
+      <label class="row">Font
+        <select id="font"><option value="sans">Sans</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label>
+      <label class="row">Text size
+        <select id="size"><option value="90">Small</option><option value="100">Default</option><option value="115">Large</option><option value="130">Extra large</option></select></label>
+      <label class="row">Photo shape
+        <select id="shape"><option value="circle">Circle</option><option value="soft">Rounded</option><option value="square">Square</option></select></label>
+      <label class="row">Show link names <input type="checkbox" id="labels"></label>
+      <label class="row">Reduce motion <input type="checkbox" id="motion"></label>
+    </fieldset>
+
+    <fieldset><legend>Matrix rain</legend>
+      <label class="row">Show falling characters <input type="checkbox" id="rain-on"></label>
+      <div id="rain-opts">
+        <label class="row">Colour <input type="color" id="rainColor"></label>
+        <button type="button" class="ghost" id="rainColor-reset">Match accent</button>
+        <label class="row">Characters
+          <select id="rainChars"><option value="kana">Katakana</option><option value="bin">Binary</option><option value="hex">Hex</option><option value="latin">Letters &amp; digits</option></select></label>
+        <div id="ranges"></div>
+        <p class="hint">High opacity can make text harder to read. Reduce motion shows a still frame.</p>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>More links</legend>
+      <label class="row">Show extra links <input type="checkbox" id="extras-on"></label>
+      <div id="extras-list"></div>
+    </fieldset>
+  </div>
+  <div class="foot">
+    <span id="saved">Changes save automatically on this device.</span>
+    <button type="button" class="ghost" id="reset">Reset all</button>
+  </div>
+</dialog>
+<script src="js/app.js" defer></script>
+</body>
+</html>
